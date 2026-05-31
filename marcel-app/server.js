@@ -40,7 +40,7 @@ app.post("/api/chat", async (req, res) => {
     res.setHeader("Connection", "keep-alive");
 
     const stream = await client.messages.stream({
-      model: "claude-opus-4-5",
+      model: "claude-haiku-4-5-20251001",
       max_tokens: 400,
       system: MARCEL_SYSTEM,
       messages: messages,
@@ -58,7 +58,7 @@ app.post("/api/chat", async (req, res) => {
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
     res.end();
   } catch (err) {
-    console.error("Erreur API Anthropic:", err.message);
+    console.error("Erreur API Anthropic:", err.message, err.status ?? '', err.error ?? '');
     if (!res.headersSent) {
       res.status(500).json({ error: "Erreur serveur" });
     } else {
@@ -76,4 +76,9 @@ app.get("*", (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`✅ Marcel est en ligne sur http://localhost:${PORT}`);
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.error("⚠️  ATTENTION : ANTHROPIC_API_KEY manquante dans .env !");
+  } else {
+    console.log(`🔑 Clé API chargée : ${process.env.ANTHROPIC_API_KEY.slice(0, 12)}...`);
+  }
 });
