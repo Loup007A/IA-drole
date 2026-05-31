@@ -1,0 +1,15 @@
+{
+  "name": "marcel-assistant",
+  "version": "1.0.0",
+  "description": "Marcel, l'assistant IA grincheux pour les parents",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "express": "^4.18.2",
+    "dotenv": "^16.4.5"
+  }
+}
